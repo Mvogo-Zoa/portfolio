@@ -1,10 +1,9 @@
 
-
 const translations = {
     fr: {
-        nav_apropos: "A propos",
+        nav_apropos: "À propos",
         nav_formations: "Formations",
-        nav_experiences: "Experiences",
+        nav_experiences: "Expériences",
         nav_contact: "Contact",
 
         hero_titre: "Formateur en programmation",
@@ -12,22 +11,22 @@ const translations = {
         hero_cta: "Voir les formations",
 
 
-        guides_titre: "Guides",
-        guides_individuels: "Guides individuels",
+        guides_titre: "Boutique",
+        guides_individuels: "Livres et guides individuels",
         guides_packs: "Packs avantageux",
         guides_acheter: "Acheter",
 
-        apropos_titre: "A propos",
+        apropos_titre: "À propos",
         apropos_texte: "Fondateur de CodePowerPlus+, je propose des formations en programmation accessibles a l'Afrique francophone.",
 
         formations_titre: "Formations",
-        formations_encours: "En cours",
-        formations_avenir: "A venir",
+        formations_encours: "Formations disponibles",
+        formations_avenir: "Bientôt disponible",
 
-        experiences_titre: "Experiences",
+        experiences_titre: "Expériences",
 
         contact_titre: "Contact",
-        contact_texte: "Rejoins la communaute CodePowerPlus+"
+        contact_texte: "Rejoins la communauté CodePowerPlus+"
     },
     en: {
         nav_apropos: "About",
@@ -48,8 +47,8 @@ const translations = {
 
         experiences_titre: "Experience",
 
-        guides_titre: "Guides",
-        guides_individuels: "Individual guides",
+        guides_titre: "Shop",
+        guides_individuels: "Books and individual guides",
         guides_packs: "Bundle deals",
         guides_acheter: "Buy now",
 
@@ -76,7 +75,7 @@ const translations = {
 
         experiences_titre: "Experiencia",
 
-        guides_titre: "Guias",
+        guides_titre: "Tienda",
         guides_individuels: "Guias individuales",
         guides_packs: "Paquetes",
         guides_acheter: "Comprar",

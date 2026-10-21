@@ -10,11 +10,6 @@ window.addEventListener('scroll', () => {
 });
 
 // ── TRADUCTIONS ──
-document.addEventListener('DOMContentLoaded', () => {
-    applyTranslations();
-});
-
-
 // ── BARRES DE PROGRESSION ──
 document.querySelectorAll('.progress-fill').forEach(bar => {
     const total = parseInt(bar.getAttribute('data-total'));
@@ -129,7 +124,7 @@ const formations = {
     },
     cyber: {
         titre: "Formation Cybersécurité",
-        badge: "Ouverture des inscriptions — Août 2026",
+        badge: "Module 5 en cours — prochaine session à annoncer",
         img: "assets/img/cyber.png",
         description: "La cybersécurité est aujourd'hui l'un des domaines tech les plus demandés — et les moins enseignés correctement en Afrique francophone. Cette formation de 3 mois te transforme, étape par étape, d'un débutant total en un profil capable de comprendre, sécuriser et auditer un système réel. Chaque module est concret : tu appliques immédiatement ce que tu apprends, sur un vrai environnement Linux.",
         modules: [
@@ -158,16 +153,12 @@ const formations = {
                 description: "Comment les mots de passe sont réellement protégés (ou compromis) : hachage, chiffrement, bonnes pratiques de stockage. Tu comprends enfin ce qui se passe derrière un simple champ de connexion."
             },
             {
-                titre: "Module 6 — Introduction au Hacking Éthique",
-                description: "La posture, la méthodologie et les limites légales du hacking éthique. Comment penser comme un attaquant pour mieux défendre un système, dans un cadre strictement professionnel et responsable."
-            },
-            {
-                titre: "Module 7 — Projet Final & Certification",
-                description: "Mise en pratique de tout ce que tu as appris sur un projet réel encadré, suivi d'une attestation de complétion CodePowerPlus+. Tu termines avec une preuve concrète de ta progression."
+                titre: "Module 6 — Hacking éthique, projet final & certification",
+                description: "La posture, la méthodologie et les limites légales du hacking éthique. Comment penser comme un attaquant pour mieux défendre un système, dans un cadre strictement professionnel et responsable. Le module se termine par un projet final encadré et une attestation de complétion CodePowerPlus+."
             }
         ],
         modalites: [
-        "Durée : 3 mois complets, répartis en 8 modules progressifs (Module 0 à 7)",
+        "Durée : 3 mois complets, répartis en 7 modules progressifs (Module 0 à 6)",
         "Prérequis unique : bases en Python (la formation Python de CodePowerPlus+ suffit largement)",
         "Après ton inscription : accès immédiat au guide PDF disponible module par module, livré au rythme de la formation",
         "Chaque semaine : nouveaux chapitres du guide + session pratique + vidéo de démonstration filmée pas à pas",
@@ -183,7 +174,7 @@ const formations = {
             "Ce que tu peux réellement attendre : une compréhension concrète des bases réseau, Linux et sécurité, module par module, jusqu'à un projet final appliqué.",
             "Pourquoi faire confiance : la même méthode structurée qui a déjà mené plus de 50 apprenants à terminer les 5 formations en programmation jusqu'au bout."
         ],
-        total: 8,
+        total: 7,
         done: 0,
         lien: "https://wa.me/237652260975"
     }
@@ -255,15 +246,10 @@ function openModal(id) {
 
     const cta = document.getElementById('modal-cta');
     cta.href = f.lien;
-    cta.textContent = id === 'cyber' ? 'Réserver ma place' : 'Obtenir le guide';
+    cta.textContent = id === 'cyber' ? 'Rejoindre la liste d\'attente' : 'Obtenir le guide';
 
     document.getElementById('modal-overlay').classList.add('active');
     document.body.style.overflow = 'hidden';
-}
-
-function closeModal() {
-    document.getElementById('modal-overlay').classList.remove('active');
-    document.body.style.overflow = '';
 }
 
 function closeModal() {
@@ -279,12 +265,12 @@ document.addEventListener('keydown', e => {
 // ── DONNEES GUIDES ──
 const guides = {
     python: {
-        titre: "Guide Python Debutant",
+        titre: "Guide Python Débutant",
         accroche: "Le langage qui ouvre toutes les portes.",
-        niveau: "Debutant complet",
-        prerequis: "Aucun prerequis",
+        niveau: "Débutant complet",
+        prérequis: "Aucun prérequis",
         img: "assets/img/GuidePythonDebutant.jpeg",
-        description: "Python n'est pas juste un langage — c'est la porte d'entree vers les metiers les plus recherches du monde : developpement, data science, intelligence artificielle. Google, Netflix, Instagram sont construits dessus. Ce guide structure ton apprentissage de zero, sans jargon inutile, avec des exercices concrets a chaque etape. Tu reposes le guide en sachant coder.",
+        description: "Python n'est pas juste un langage — c'est la porte d'entree vers les métiers les plus recherches du monde : developpement, data science, intelligence artificielle. Google, Netflix, Instagram sont construits dessus. Ce guide structure ton apprentissage de zéro, sans jargon inutile, avec des exercices concrets a chaque etape. Tu reposes le guide en sachant coder.",
         points: [
             "Les bases solides de la logique de programmation",
             "Variables, conditions, boucles, fonctions",
@@ -297,14 +283,14 @@ const guides = {
         lien: "https://cqqzswqd.mychariow.shop/prd_nf5yoi"
     },
     javascript: {
-        titre: "Guide JavaScript Debutant",
+        titre: "Guide JavaScript Débutant",
         accroche: "Le seul langage qui tourne dans chaque navigateur du monde.",
-        niveau: "Debutant",
-        prerequis: "Aucun prerequis",
+        niveau: "Débutant",
+        prérequis: "Aucun prérequis",
         img: "assets/img/GuideJavaScriptDebutant.jpeg",
-        description: "Sans JavaScript, internet n'existe pas. Ce guide te donne les fondations solides pour creer des interfaces dynamiques, comprendre le web moderne et poser les bases d'une carriere en developpement frontend ou fullstack. Chaque chapitre est une etape concrete vers l'autonomie.",
+        description: "Sans JavaScript, internet n'existe pas. Ce guide te donne les fondations solides pour créer des interfaces dynamiques, comprendre le web moderne et poser les bases d'une carrière en developpement frontend ou fullstack. Chaque chapitre est une etape concrete vers l'autonomie.",
         points: [
-            "Syntaxe et logique JavaScript de zero",
+            "Syntaxe et logique JavaScript de zéro",
             "Manipulation du DOM — rendre tes pages vivantes",
             "Evenements, formulaires, interactions utilisateur",
             "Introduction aux fonctions et structures modernes",
@@ -315,17 +301,17 @@ const guides = {
         lien: "https://cqqzswqd.mychariow.shop/prd_5e4rt3"
     },
     html5: {
-        titre: "Guide HTML5 Debutant",
+        titre: "Guide HTML5 Débutant",
         accroche: "La fondation de tout ce que tu vois sur internet.",
-        niveau: "Debutant complet",
-        prerequis: "Aucun prerequis",
+        niveau: "Débutant complet",
+        prérequis: "Aucun prérequis",
         img: "assets/img/GuideHTML5Debutant.jpeg",
-        description: "Avant d'ecrire une ligne de JavaScript ou de Python, tout developpeur web passe par HTML5. Ce guide ne t'apprend pas juste a faire des pages — il t'apprend a penser comme un developpeur web. Structurer, organiser, publier. A la fin, tu as ton premier site web complet et fonctionnel.",
+        description: "Avant d'écrire une ligne de JavaScript ou de Python, tout développeur web passe par HTML5. Ce guide ne t'apprend pas juste a faire des pages — il t'apprend a penser comme un développeur web. Structurer, organiser, publier. À la fin, tu as ton premier site web complet et fonctionnel.",
         points: [
             "Structure et semantique HTML5 professionnelle",
             "Formulaires, tableaux, medias integres",
             "Bonnes pratiques du developpement web",
-            "Creation d'un site web complet de zero",
+            "Creation d'un site web complet de zéro",
             "Bases solides pour apprendre CSS et JavaScript"
         ],
         prix: "4.17$",
@@ -333,15 +319,15 @@ const guides = {
         lien: "https://cqqzswqd.mychariow.shop/prd_5g2t1w"
     },
     c: {
-        titre: "Guide C Debutant",
-        accroche: "Le pere de tous les langages. La formation des vrais developpeurs.",
-        niveau: "Debutant",
-        prerequis: "Curiosite et rigueur",
+        titre: "Guide C Débutant",
+        accroche: "Le pere de tous les langages. La formation des vrais développeurs.",
+        niveau: "Débutant",
+        prérequis: "Curiosite et rigueur",
         img: "assets/img/GuideC_Debutant.jpeg",
-        description: "Le langage C a donne naissance a Python, Java et JavaScript. Le maitriser, c'est comprendre ce que les autres developpeurs ne comprennent pas — la memoire, la logique pure, les fondations de l'informatique. Ce guide est exigeant. Il est fait pour ceux qui veulent vraiment comprendre, pas juste copier.",
+        description: "Le langage C a donne naissance a Python, Java et JavaScript. Le maitriser, c'est comprendre ce que les autres développeurs ne comprennent pas — la mémoire, la logique pure, les fondations de l'informatique. Ce guide est exigeant. Il est fait pour ceux qui veulent vraiment comprendre, pas juste copier.",
         points: [
             "Logique de programmation pure et structuree",
-            "Gestion de la memoire et des pointeurs",
+            "Gestion de la mémoire et des pointeurs",
             "Structures, tableaux, fonctions avancees",
             "Comprendre comment un ordinateur fonctionne vraiment",
             "Base solide pour apprendre n'importe quel langage ensuite"
@@ -351,10 +337,10 @@ const guides = {
         lien: "https://cqqzswqd.mychariow.shop/prd_x6a94w"
     },
     java: {
-        titre: "Guide Java Debutant",
+        titre: "Guide Java Débutant",
         accroche: "4 milliards d'appareils font tourner Java. Le tien aussi.",
-        niveau: "Debutant",
-        prerequis: "Aucun prerequis",
+        niveau: "Débutant",
+        prérequis: "Aucun prérequis",
         img: "assets/img/GuideJavaDebutant.jpeg",
         description: "Java est le langage des systemes robustes, des banques, des applications Android et des grandes entreprises. Ce guide te forme sur une base technique solide, orientee objet, professionnelle — celle qui te rend employable et credible sur le marche du travail. Pas de superficiel. Du concret, du solide, du durable.",
         points: [
@@ -369,17 +355,17 @@ const guides = {
         lien: "https://cqqzswqd.mychariow.shop/prd_sih8j8"
     },
     pygame: {
-        titre: "Guide Pygame Debutant / Intermediaire",
+        titre: "Guide Pygame Débutant / Intermediaire",
         accroche: "Apprends Python en creant tes propres jeux video.",
-        niveau: "Debutant / Intermediaire",
-        prerequis: "Bases Python requises",
+        niveau: "Débutant / Intermediaire",
+        prérequis: "Bases Python requises",
         img: "assets/img/GuidePygameDebutant_Intermediare.jpeg",
-        description: "Creer un jeu video est la meilleure facon de consolider ses bases en programmation. Pygame te plonge dans la pratique pure — boucles, evenements, collision, animation. Tu ne lis plus du code. Tu le vis. Ce guide est le complement ideal pour tout apprenant Python qui veut aller plus loin par le jeu.",
+        description: "Créer un jeu video est la meilleure facon de consolider ses bases en programmation. Pygame te plonge dans la pratique pure — boucles, evenements, collision, animation. Tu ne lis plus du code. Tu le vis. Ce guide est le complement ideal pour tout apprenant Python qui veut aller plus loin par le jeu.",
         points: [
             "Installation et configuration de Pygame",
             "Gestion des evenements clavier et souris",
             "Animations, sprites et collisions",
-            "Construire un jeu complet de zero",
+            "Construire un jeu complet de zéro",
             "Consolider et approfondir ses bases Python"
         ],
         prix: "5.83$",
@@ -389,55 +375,55 @@ const guides = {
     "pack-duo": {
         titre: "Pack Duo — Python + JavaScript",
         accroche: "Le duo parfait pour demarrer fort et large.",
-        niveau: "Debutant",
-        prerequis: "Aucun prerequis",
+        niveau: "Débutant",
+        prérequis: "Aucun prérequis",
         img: "assets/img/PackPython_Javascript_Debutant.jpeg",
         description: "Python cote logique. JavaScript cote web. Ces deux langages ensemble couvrent 80% des besoins du developpement moderne. Ce pack te donne les deux pour le prix d'un et demi — c'est le choix intelligent pour demarrer vite et large. Deux guides. Deux competences. Une seule decision.",
         points: [
             "Guide Python complet inclus",
             "Guide JavaScript complet inclus",
-            "Acces aux deux groupes WhatsApp prives",
+            "Accès aux deux groupes WhatsApp prives",
             "Progression logique : Python puis JavaScript",
-            "Economie immediate sur l'achat separé"
+            "Économie immediate sur l'achat separé"
         ],
         prix: "7.50$",
-        economie: "Economie de 0.84$ — Valeur reelle : 8.34$",
+        economie: "Économie de 0.84$ — Valeur reelle : 8.34$",
         lien: "https://cqqzswqd.mychariow.shop/prd_gixr4s"
     },
     "pack-trio": {
         titre: "Pack Trio — JS + C + Python",
         accroche: "Trois langages. Une polyvalence rare. Un prix imbattable.",
-        niveau: "Debutant",
-        prerequis: "Aucun prerequis",
+        niveau: "Débutant",
+        prérequis: "Aucun prérequis",
         img: "assets/img/PackPython_Java_C_Debutant.jpeg",
-        description: "Trois langages fondamentaux. Une seule decision. Python pour la logique, C pour les fondations, JavaScript pour le web. Ce pack construit une polyvalence technique rare chez un debutant — et c'est exactement ce que les recruteurs et les projets serieux recherchent.",
+        description: "Trois langages fondamentaux. Une seule decision. Python pour la logique, C pour les fondations, JavaScript pour le web. Ce pack construit une polyvalence technique rare chez un débutant — et c'est exactement ce que les recruteurs et les projets serieux recherchent.",
         points: [
             "Guide Python + Guide C + Guide JavaScript inclus",
-            "Acces aux trois groupes WhatsApp prives",
+            "Accès aux trois groupes WhatsApp prives",
             "Progression structuree recommandee : C, Python, JS",
             "Trois competences complementaires et puissantes",
-            "Economie de 3$ sur l'achat separe"
+            "Économie de 3$ sur l'achat separe"
         ],
         prix: "10.17$",
-        economie: "Economie de 3.00$ — Valeur reelle : 13.17$",
+        economie: "Économie de 3.00$ — Valeur reelle : 13.17$",
         lien: "https://cqqzswqd.mychariow.shop/prd_5ubc7y6q"
     },
     "pack-complet": {
         titre: "Pack Complet — Tous les guides",
-        accroche: "La bibliotheque complete du developpeur. Un seul achat.",
-        niveau: "Debutant",
-        prerequis: "Aucun prerequis",
+        accroche: "La bibliotheque complete du développeur. Un seul achat.",
+        niveau: "Débutant",
+        prérequis: "Aucun prérequis",
         img: "assets/img/PackJava_C_Javascript_Html5_PythonDebutant.jpeg",
-        description: "Six guides. Une bibliotheque complete. L'investissement le plus rentable que tu puisses faire pour ta carriere technique aujourd'hui. Tout le contenu CodePowerPlus+ en un achat — Python, JavaScript, HTML5, C, Java, Pygame. Plus aucune excuse pour ne pas commencer.",
+        description: "Six guides. Une bibliotheque complete. L'investissement le plus rentable que tu puisses faire pour ta carrière technique aujourd'hui. Tout le contenu CodePowerPlus+ en un achat — Python, JavaScript, HTML5, C, Java, Pygame. Plus aucune excuse pour ne pas commencer.",
         points: [
             "Les 6 guides CodePowerPlus+ inclus",
-            "Acces a tous les groupes WhatsApp prives",
+            "Accès a tous les groupes WhatsApp prives",
             "Contenu mis a jour inclus automatiquement",
-            "Economie massive de plus de 13$ sur l'achat separe",
+            "Économie massive de plus de 13$ sur l'achat separe",
             "L'offre la plus intelligente du catalogue"
         ],
         prix: "16.67$",
-        economie: "Economie de 13.66$ — Valeur reelle : 30.33$",
+        economie: "Économie de 13.66$ — Valeur reelle : 30.33$",
         lien: "https://cqqzswqd.mychariow.shop/prd_3yb1v8"
     }
 };
@@ -450,7 +436,7 @@ function openGuideModal(id) {
     document.getElementById('gm-titre').textContent = g.titre;
     document.getElementById('gm-accroche').textContent = g.accroche;
     document.getElementById('gm-niveau').textContent = g.niveau;
-    document.getElementById('gm-prerequis').textContent = g.prerequis;
+    document.getElementById('gm-prérequis').textContent = g.prérequis;
     document.getElementById('gm-img').src = g.img;
     document.getElementById('gm-description').textContent = g.description;
     document.getElementById('gm-prix').textContent = g.prix;
@@ -506,7 +492,7 @@ const temoignages = [
     // { nom: "Marie L.", pays: "France", texte: "assets/img/temoignages/marie.jpg", type: "capture" },
 ];
 
-function renderTemoignages() {
+function renderTémoignages() {
     const grid = document.getElementById('temoignages-grid');
     if (!grid) return;
 
@@ -534,7 +520,7 @@ function renderTemoignages() {
 
 document.addEventListener('DOMContentLoaded', () => {
     applyTranslations();
-    renderTemoignages();
+    renderTémoignages();
 });
 
 
@@ -561,3 +547,24 @@ document.querySelectorAll(
     el.classList.add('fade-up');
     observer.observe(el);
 });
+
+
+// ── SUIVI (Google Analytics) + MESSAGE WHATSAPP PRE-REMPLI ──
+document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href.includes('wa.me/237652260975')) {
+        let sujet = a.dataset.wa || 'vos formations';
+        if (a.id === 'modal-cta') sujet = document.getElementById('modal-titre').textContent;
+        if (!href.includes('text=')) {
+            a.href = 'https://wa.me/237652260975?text=' + encodeURIComponent(
+                'Bonjour Gabin, je viens du site CodePowerPlus+ et je suis intéressé(e) par : ' + sujet);
+        }
+        if (typeof gtag === 'function') gtag('event', 'clic_whatsapp', { sujet: sujet });
+    } else if (href.includes('mychariow.shop')) {
+        const nom = (a.id === 'gm-cta') ? document.getElementById('gm-titre').textContent
+                  : (a.id === 'modal-cta') ? document.getElementById('modal-titre').textContent : href;
+        if (typeof gtag === 'function') gtag('event', 'clic_achat', { produit: nom });
+    }
+}, true);
