@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vérifier une attestation - CodePowerPlus+</title>
+<style>
+:root{--violet:#7B3FE4;--bg:#0b0f1a;--card:#141a2b;--txt:#eef1f8;--ok:#22c55e;--ko:#ef4444;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px}
+.carte{width:100%;max-width:520px;background:var(--card);border:1px solid #26304a;border-radius:16px;padding:24px}
+h1{font-size:1.2rem;margin:0 0 4px;color:#fff}
+.sous{color:#9aa6c4;font-size:.9rem;margin:0 0 18px}
+.etat{border-radius:12px;padding:14px;margin:14px 0;font-weight:600}
+.ok{background:#12301f;border:1px solid var(--ok);color:#b8f3cb}
+.ko{background:#3a1515;border:1px solid var(--ko);color:#ffc9c9}
+.warn{background:#3a2a0e;border:1px solid var(--warn);color:#ffe2ac}
+dl{margin:0}dt{color:#9aa6c4;font-size:.8rem;margin-top:10px}
+dd{margin:2px 0 0;font-size:1.02rem;word-break:break-word}
+form{display:flex;gap:8px;margin-top:16px}
+input{flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid #26304a;background:#0e1424;color:#fff;font-size:1rem}
+button{padding:12px 16px;border:0;border-radius:10px;background:var(--violet);color:#fff;font-weight:600;font-size:1rem}
+small{display:block;color:#7f8bab;margin-top:16px;line-height:1.4}
+</style>
+</head>
+<body>
+<main class="carte">
+<h1>CodePowerPlus+ · Vérification d'attestation</h1>
+<p class="sous">Comparez les informations affichées avec votre document.</p>
+<div id="resultat"></div>
+<form id="f">
+<input id="code" placeholder="CPP-CYB-2026-XXXXXXXX" autocomplete="off" autocapitalize="characters">
+<button>Vérifier</button>
+</form>
+<small>Seule cette page, sur le site officiel codepowerplus.netlify.app, fait foi. Si le nom, le pays ou la mention affichés diffèrent de votre document, celui-ci a été modifié.</small>
+</main>
+<script>
+const RE = /^CPP-CYB-\d{4}-[A-Z0-9]{8}$/;
+const res = document.getElementById('resultat');
+function etat(cls, txt) {
+  const d = document.createElement('div');
+  d.className = 'etat ' + cls;
+  d.textContent = txt;
+  res.replaceChildren(d);
+}
+function champ(dl, k, v) {
+  if (!v) return;
+  const dt = document.createElement('dt'); dt.textContent = k;
+  const dd = document.createElement('dd'); dd.textContent = v;
+  dl.append(dt, dd);
+}
+async function verifier(id, sig) {
+  id = (id || '').trim().toUpperCase();
+  if (!RE.test(id)) { etat('ko', 'Numéro invalide. Format : CPP-CYB-2026-XXXXXXXX'); return; }
+  etat('warn', 'Vérification en cours…');
+  let r;
+  try { r = await fetch('v/' + id + '.json', { cache: 'no-store' }); }
+  catch (e) { etat('ko', 'Service indisponible. Réessayez plus tard.'); return; }
+  if (!r.ok) { etat('ko', 'ATTESTATION INTROUVABLE : ce numéro n\'existe pas dans le registre officiel. Document suspect.'); return; }
+  const a = await r.json();
+  if (a.statut !== 'valide') etat('ko', 'ATTESTATION RÉVOQUÉE : ce document n\'est plus valide.');
+  else if (sig && sig.toUpperCase() !== a.sig) etat('warn', 'ATTENTION : le code du QR ne correspond pas au registre. Document suspect.');
+  else etat('ok', '✔ ATTESTATION AUTHENTIQUE');
+  const dl = document.createElement('dl');
+  champ(dl, 'Titulaire', a.nom); champ(dl, 'Pays', a.pays);
+  champ(dl, 'Formation', a.formation); champ(dl, 'Niveau', a.niveau);
+  champ(dl, 'Mention', a.mention); champ(dl, 'Délivrée le', a.date);
+  champ(dl, 'Numéro', a.id);
+  res.append(dl);
+}
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const v = document.getElementById('code').value.trim().toUpperCase();
+  history.replaceState(null, '', '?id=' + encodeURIComponent(v));
+  verifier(v, '');
+});
+const q = new URLSearchParams(location.search);
+if (q.get('id')) { document.getElementById('code').value = q.get('id'); verifier(q.get('id'), q.get('sig')); }
+</script>
+</body>
+</html>
